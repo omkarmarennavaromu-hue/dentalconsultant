@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aurora Smile | Luxury Dental Hospital</title>
+  <!-- External JS only -->
+  <script src="script.js" defer></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: radial-gradient(circle at 10% 30%, #eef5ff, #ffffff);
+      color: #1a2a3f;
+      scroll-behavior: smooth;
+    }
+
+    /* Import Google Font for elegance */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    /* Glassmorphism Navbar (Sticky) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0b2b44, #1e6f9f, #1aa3c9);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .book-btn {
+      background: linear-gradient(105deg, #ffffff 0%, #eef5ff 100%);
+      border: 1px solid rgba(72, 187, 255, 0.5);
+      padding: 0.75rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #0f4c6b;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 5px 15px rgba(0, 160, 255, 0.1);
+    }
+
+    .book-btn:hover {
+      background: white;
+      border-color: #1e88e5;
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px rgba(0, 140, 255, 0.2);
+      color: #0a3146;
+    }
+
+    /* Hero Section - Fullscreen */
+    .hero {
+      min-height: 95vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 20, 40, 0.4)), url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      backdrop-filter: brightness(0.98);
+    }
+
+    .hero-content {
+      max-width: 900px;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 64px;
+      border: 1px solid rgba(255,255,240,0.35);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+      margin: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      background: linear-gradient(125deg, #FFFFFF, #d4ecff, #B2F0FF);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 1.3rem;
+      margin-top: 1.2rem;
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Section common style */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      background: linear-gradient(125deg, #154e6e, #2980b9);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    /* Services glass cards grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.35s ease;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 12px 28px -12px rgba(0, 32, 64, 0.12);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(100, 200, 255, 0.5);
+      box-shadow: 0 28px 40px -16px rgba(0, 160, 255, 0.25);
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .glass-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1rem 0 0.5rem;
+      color: #0b3b4f;
+    }
+
+    .glass-card p {
+      color: #2c4c6e;
+      font-weight: 500;
+    }
+
+    /* Gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .gallery-item {
+      border-radius: 28px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.2);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      background: #f0f6fe;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.01);
+    }
+
+    /* AI Consultation - iMessage style chat */
+    .ai-section {
+      background: linear-gradient(125deg, #eef4ff, #ffffff);
+      border-radius: 3rem;
+      margin: 2rem auto;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    }
+
+    .chat-container {
+      max-width: 800px;
+      margin: 2rem auto 0;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255,255,240,0.8);
+      overflow: hidden;
+    }
+
+    .chat-box {
+      height: 320px;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: rgba(245, 250, 255, 0.5);
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 0.75rem 1.2rem;
+      border-radius: 28px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-message {
+      align-self: flex-end;
+      background: linear-gradient(115deg, #1e88e5, #0f5c8a);
+      color: white;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .bot-message {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #cce7ff;
+      color: #134b6b;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      gap: 0.7rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    #userInput {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid rgba(72, 187, 255, 0.5);
+      border-radius: 50px;
+      font-size: 1rem;
+      background: white;
+      outline: none;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    #userInput:focus {
+      border-color: #1e88e5;
+      box-shadow: 0 0 0 3px rgba(30,136,229,0.2);
+    }
+
+    .send-btn, .mic-btn {
+      background: linear-gradient(135deg, #ffffff, #f0f9ff);
+      border: 1px solid #bddbff;
+      padding: 0 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #136b9c;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .send-btn:hover, .mic-btn:hover {
+      background: white;
+      border-color: #1e88e5;
+      box-shadow: 0 4px 12px rgba(0,112,243,0.15);
+      transform: scale(0.98);
+    }
+
+    /* Footer */
+    .footer {
+      background: rgba(10, 30, 47, 0.85);
+      backdrop-filter: blur(10px);
+      color: #eef5ff;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(255,255,210,0.2);
+      font-weight: 400;
+    }
+
+    .footer p {
+      margin: 0.3rem 0;
+    }
+
+    .designer-credit {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+      background: linear-gradient(120deg, #c1e4ff, #ffffff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 1rem 1.5rem;
+      }
+      .logo {
+        font-size: 1.2rem;
+      }
+      .book-btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.8rem;
+      }
+      .section {
+        padding: 3rem 1.2rem;
+      }
+      .services-grid {
+        gap: 1rem;
+      }
+      .glass-card {
+        padding: 1.2rem;
+      }
+      .chat-box {
+        height: 280px;
+      }
+      .message {
+        max-width: 90%;
+      }
+    }
+
+    /* Custom scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eef2f8;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c8ec0;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Glassmorphism Navbar -->
+<nav class="navbar">
+  <div class="logo">✨ Aurora Smile Dental Hospital</div>
+  <button class="book-btn" onclick="alert('✨ Book your premium consultation — we’ll reach you within minutes.')">📞 Book Consultation</button>
+</nav>
+
+<!-- Fullscreen Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Your Perfect Smile<br>Starts Here</h1>
+    <div class="hero-sub">World‑class precision · AI‑assisted care · Boutique comfort</div>
+  </div>
+</section>
+
+<!-- Services Section: 5 glass cards -->
+<div class="section">
+  <h2 class="section-title">✦ Our Premium Services ✦</h2>
+  <div class="services-grid">
+    <div class="glass-card"><div class="card-icon">🦷</div><h3>Root Canal</h3><p>Microscopic precision, pain‑free excellence</p></div>
+    <div class="glass-card"><div class="card-icon">✨</div><h3>Teeth Whitening</h3><p>Laser brilliance, instant radiance</p></div>
+    <div class="glass-card"><div class="card-icon">🦷</div><h3>Braces</h3><p>Clear aligners & ceramic elegance</p></div>
+    <div class="glass-card"><div class="card-icon">🔬</div><h3>Implants</h3><p>Zirconia & titanium, seamless restoration</p></div>
+    <div class="glass-card"><div class="card-icon">🎨</div><h3>Smile Design</h3><p>Digital smile preview, Hollywood finish</p></div>
+  </div>
+</div>
+
+<!-- Gallery Section: 6 Unsplash dental images (rounded grid) -->
+<div class="section">
+  <h2 class="section-title">✦ Gallery of Excellence ✦</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern clinic interior"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dental chair tech"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Smile design consultation"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581591524425-c7e0978865fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laser whitening session"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced dental tools"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Panoramic xray modern"></div>
+  </div>
+</div>
+
+<!-- AI Consultation Section (iMessage style) -->
+<div class="section ai-section">
+  <h2 class="section-title" style="margin-bottom: 0.5rem;">🤖 AI Dental Concierge</h2>
+  <p style="text-align: center; color: #2a627a; margin-bottom: 0.5rem;">Instant answers · voice enabled · ultra‑private</p>
+  <div class="chat-container">
+    <div id="chatBox" class="chat-box">
+      <div class="message bot-message">✨ Welcome to Aurora Smile AI. I’m here to assist with appointments, treatments, or any dental questions. How may I help you?</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="userInput" placeholder="Ask about whitening, implants, or pricing..." autocomplete="off">
+      <button class="send-btn" onclick="sendMessage()">➤ Send</button>
+      <button class="mic-btn" onclick="startVoice()">🎙️ Mic</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer with 2026 and Designed by Omkar branding -->
+<footer class="footer">
+  <p>© 2026 Aurora Smile Dental Hospital — Where precision meets elegance.</p>
+  <p style="margin-top: 0.5rem; font-size: 0.85rem;">📍 221B Baker Street, London | ✨ 24/7 Virtual Care</p>
+  <div class="designer-credit">✧ designed by Omkar ✧</div>
+</footer>
+
+<!-- Full interactive chat + voice logic (embedded, external script.js is optional) -->
+<script>
+  (function() {
+    // Core AI conversation logic
+    window.sendMessage = function() {
+      const inputEl = document.getElementById('userInput');
+      const chatBox = document.getElementById('chatBox');
+      let message = inputEl.value.trim();
+      if (!message) return;
+      // append user message
+      const userMsgDiv = document.createElement('div');
+      userMsgDiv.className = 'message user-message';
+      userMsgDiv.innerText = message;
+      chatBox.appendChild(userMsgDiv);
+      inputEl.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+      
+      // AI response with premium personal touch
+      setTimeout(() => {
+        let reply = generateDentalReply(message);
+        const botDiv = document.createElement('div');
+        botDiv.className = 'message bot-message';
+        botDiv.innerText = reply;
+        chatBox.appendChild(botDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 400);
+    };
+    
+    function generateDentalReply(userMsg) {
+      const lowerMsg = userMsg.toLowerCase();
+      if (lowerMsg.includes('whitening') || lowerMsg.includes('white')) {
+        return "🦷 Our laser teeth whitening delivers up to 8 shades brighter in one session. Results last 12–18 months with proper care. Book a consultation for a custom plan.";
+      } else if (lowerMsg.includes('implant') || lowerMsg.includes('implants')) {
+        return "🔩 Dental implants at Aurora Smile: titanium or zirconia, 3D guided placement, and same-day crown options. Success rate >98%. Would you like a cost estimate?";
+      } else if (lowerMsg.includes('root canal') || lowerMsg.includes('root')) {
+        return "🦷 Root canal therapy is performed under microscope with pain-free protocol. Single visit option available. Your comfort is our priority. Schedule an exam?";
+      } else if (lowerMsg.includes('braces') || lowerMsg.includes('aligner')) {
+        return "😁 We offer Invisalign, ceramic braces, and lingual braces. Digital smile preview in minutes. Free initial scan for new patients!";
+      } else if (lowerMsg.includes('smile design') || lowerMsg.includes('design')) {
+        return "🎨 Smile Design includes facial analysis, digital mock-up, and porcelain veneers. Transform your smile in as little as 2 visits. Ready for a consultation?";
+      } else if (lowerMsg.includes('price') || lowerMsg.includes('cost') || lowerMsg.includes('insurance')) {
+        return "💎 Our luxury plans start at flexible financing. We accept major insurances and offer Aurora membership discounts. A specialist will reach out within 1 hour.";
+      } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi')) {
+        return "✨ Hello! Welcome to Aurora Smile, where digital artistry meets dental excellence. How can I elevate your smile journey today?";
+      } else if (lowerMsg.includes('omkar') || lowerMsg.includes('designer')) {
+        return "🌟 Omkar is the visionary designer behind this elegant interface. We're thrilled you noticed! Luxury and innovation define our brand.";
+      } else {
+        return "🌟 Thank you for reaching out! Our AI concierge suggests scheduling a complimentary consultation or call us directly. Would you like me to arrange a callback? (type 'callback')";
+      }
+    }
+    
+    // Voice recognition (Web Speech API) with premium feedback
+    window.startVoice = function() {
+      if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert("Voice recognition not supported in this browser. Please use Chrome, Edge, or Safari for the ultimate hands-free experience.");
+        return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.start();
+      // subtle haptic / ui feedback
+      const micBtn = document.querySelector('.mic-btn');
+      if (micBtn) micBtn.style.transform = 'scale(0.95)';
+      recognition.onresult = function(event) {
+        const spokenText = event.results[0][0].transcript;
+        const inputField = document.getElementById('userInput');
+        inputField.value = spokenText;
+        if (micBtn) micBtn.style.transform = '';
+        sendMessage(); // auto send after voice input
+      };
+      recognition.onerror = function(event) {
+        console.error("Voice error", event.error);
+        if (micBtn) micBtn.style.transform = '';
+        alert("Microphone access required. Please allow and try again.");
+      };
+      recognition.onend = function() {
+        if (micBtn) micBtn.style.transform = '';
+      };
+    };
+    
+    // Enter key support for chat input
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputField = document.getElementById('userInput');
+      if (inputField) {
+        inputField.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            sendMessage();
+          }
+        });
+      }
+      // Add a tiny polished animation to footer year (2026) visibility
+      const footerYear = document.querySelector('.footer p:first-child');
+      if (footerYear) footerYear.style.opacity = '1';
+    });
+  })();
+</script>
+</body>
+</html>
